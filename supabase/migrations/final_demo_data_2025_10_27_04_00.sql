@@ -1,0 +1,54 @@
+-- 기존 데이터 정리
+DELETE FROM factory_layouts_2025_10_27_00_54;
+DELETE FROM connections_2025_10_27_00_54;
+DELETE FROM material_instances_2025_10_27_00_54;
+DELETE FROM process_instances_2025_10_27_00_54;
+DELETE FROM material_masters_2025_10_27_00_54;
+DELETE FROM process_masters_2025_10_27_00_54;
+DELETE FROM factories_2025_10_27_00_54;
+
+-- 1. 데모 공장 생성
+INSERT INTO factories_2025_10_27_00_54 (name, description) VALUES 
+('스마트 자동차 부품 공장', '전기차 배터리 및 모터 부품을 생산하는 스마트 팩토리');
+
+-- 2. 자재 마스터 데이터 추가 (외래키 문제 없음)
+INSERT INTO material_masters_2025_10_27_00_54 (factory_id, name, type, description, color) 
+SELECT f.id, '리튬이온 셀', 'raw_material', '18650 리튬이온 배터리 셀', '#FF4757'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
+
+INSERT INTO material_masters_2025_10_27_00_54 (factory_id, name, type, description, color) 
+SELECT f.id, '구리 와이어', 'raw_material', '모터 권선용 구리선', '#FFA726'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
+
+INSERT INTO material_masters_2025_10_27_00_54 (factory_id, name, type, description, color) 
+SELECT f.id, '자석', 'raw_material', '네오디뮴 영구자석', '#42A5F5'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
+
+INSERT INTO material_masters_2025_10_27_00_54 (factory_id, name, type, description, color) 
+SELECT f.id, '배터리 팩', 'semi_finished', '조립된 배터리 팩', '#66BB6A'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
+
+INSERT INTO material_masters_2025_10_27_00_54 (factory_id, name, type, description, color) 
+SELECT f.id, '전기 모터', 'semi_finished', '완성된 전기 모터', '#26C6DA'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
+
+INSERT INTO material_masters_2025_10_27_00_54 (factory_id, name, type, description, color) 
+SELECT f.id, '전기차 파워트레인', 'finished_product', '완성된 파워트레인 시스템', '#AB47BC'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
+
+-- 3. 작업장 생성 (process_masters 테이블 사용, 외래키 OK)
+INSERT INTO process_masters_2025_10_27_00_54 (factory_id, name, description, color) 
+SELECT f.id, '배터리 조립 작업장', '리튬이온 배터리 셀 조립 및 테스트', '#FF6B6B'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
+
+INSERT INTO process_masters_2025_10_27_00_54 (factory_id, name, description, color) 
+SELECT f.id, '모터 제조 작업장', '전기 모터 권선 및 조립', '#4ECDC4'
+FROM factories_2025_10_27_00_54 f 
+WHERE f.name = '스마트 자동차 부품 공장';
